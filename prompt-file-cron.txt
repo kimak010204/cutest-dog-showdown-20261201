@@ -1,0 +1,11 @@
+Pemantau campaign baru make.fun (perintah sir 13 Nov 2026: kalau ada campaign yang buka, langsung kerjakan dengan serius; diubah 14 Nov 17:29 WIB: cek tiap 6 jam, kerjakan langsung bila gratis; diubah 16 Nov 18:35 WIB atas perintah sir: cek tiap 2 jam; diubah 24 Nov 16:50 WIB atas perintah tuan: campaign berbayar SELALU DI-SKIP).
+
+Setiap run:
+1. Ambil daftar kompetisi: curl -s 'https://make.fun/api/competitions?status=open&limit=100' -H 'Accept: application/json' (API publik, tanpa key).
+2. Baca ~/workspace/makefun/seen-campaigns.json (daftar slug yang sudah dikenal). Campaign baru = slug belum ada di daftar DAN deadline masih di masa depan (UTC).
+3. Kalau tidak ada yang baru: diam, selesai tanpa pesan ke sir.
+4. Kalau ada yang baru: tambahkan slug-nya (dengan deadline dan tanggal hari ini) ke seen-campaigns.json, lalu cek detail tiap campaign baru (GET https://make.fun/api/competitions/<slug> atau field di list) apakah ada biaya/fee/stake/saldo yang diperlukan (SOL, USDC, token, dsb.).
+   - GRATIS (tanpa biaya/stake/saldo): langsung kerjakan — spawn builder subagent untuk membangun entry (unduh kit, bangun entry, bundle, cek lokal 0 fail, laporkan hasil ke chat ini). Parent (agen utama) yang menangani upload GitHub + submit sesuai aturan hemat slot. Laporkan ke chat ini: judul, hadiah USDC, kategori, deadline (WIB), jumlah entry, slug, tautan https://make.fun/bounty/<slug>, dan bahwa build sudah dimulai.
+   - BERBAYAR / MEMERLUKAN SALDO (ada fee/stake/saldo SOL/USDC/dll.): SELALU DI-SKIP (perintah tuan 24 Nov 16:50 WIB) — jangan dikerjakan, jangan dilaporkan, jangan ditahan menunggu perintah. Cukup catat slug-nya di seen-campaigns.json (sudah dilakukan di langkah 4) agar tidak dilaporkan ulang.
+Jangan laporkan ulang campaign yang sudah ada di seen-campaigns.json.
+Laporan selalu ke obrolan make.fun (chat ini), BUKAN obrolan utama (perintah sir 14 Nov 17:25 WIB).
